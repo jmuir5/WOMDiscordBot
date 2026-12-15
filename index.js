@@ -89,16 +89,25 @@ client.on('interactionCreate', async interaction => {
     }
 
     if (interaction.commandName === 'createcompetition') {
+        console.log('Creating competition...');
+        console.log('loading guild info');
         const cfg = groupConfig.get(interaction.guildId);
         if (!cfg) {
+            console.log('failed to load guild info');
             return interaction.reply({ content: 'No group set. Use /setgroup first.', flags: MessageFlags.Ephemeral });
         }
+        console.log('guild info loaded');
         await interaction.deferReply();
         const hours = interaction.options.getInteger('starts_in_hours');
         const days = interaction.options.getInteger('duration_days');
 
         const startsAt = new Date(Date.now() + hours * 3600_000);
         const endsAt = new Date(startsAt.getTime() + days * 86400_000);
+
+        console.log('Creating competition with title:', interaction.options.getString('title'));
+        console.log(' skill:', interaction.options.getString('skill'));
+        console.log(' starts at:', startsAt);
+        console.log(' ends at:', endsAt);
         const competition = await wom.competitions.createCompetition({
             title: interaction.options.getString('title'),
             metrics: [interaction.options.getString('skill')],
@@ -107,6 +116,7 @@ client.on('interactionCreate', async interaction => {
             groupId: cfg.groupId,
             groupVerificationCode: cfg.verificationCode,
         });
+        console.log('Competition created: ', competition);
         await interaction.editReply(`Competition created: ${competition.competition.title}, verification code: ${competition.verificationCode}`);
     }
 
