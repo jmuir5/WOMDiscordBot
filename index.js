@@ -117,7 +117,7 @@ client.on('interactionCreate', async interaction => {
             groupVerificationCode: cfg.verificationCode,
         });
         console.log('Competition created: ', competition);
-        await interaction.editReply(`Competition created: ${competition.competition.title}, verification code: ${competition.verificationCode}`);
+        await interaction.editReply(`Competition created: ${competition.competition.title}`);
     }
 
     if (interaction.commandName === 'stats') {
